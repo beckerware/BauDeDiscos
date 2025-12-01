@@ -1,0 +1,18 @@
+<div class="dash-shell">
+  <header class="dash-header">
+    <div>
+      <p class="eyebrow">Formulario principal</p>
+      <h1>Bau de Discos</h1>
+      <p class="subtitle">Navegue pelos formularios CRUD e pelo fluxo mestre-detalhe de pedidos.</p>
+    </div>
+    <img src="/assets/logo.webp" alt="Logo" class="app-logo">
+  </header>
+
+  <section class="dash-grid">
+    <a *ngFor="let card of cards" class="dash-card" [routerLink]="card.link">
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.description }}</p>
+      <span class="arrow">-&gt;</span>
+    </a>
+  </section>
+</div>

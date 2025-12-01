@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <p class="subtitle">Clientes usados no pedido mestre-detalhe</p>
+      <h1>Clientes</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn" routerLink="/">Inicio</button>
+      <button class="btn btn-primary" (click)="novo()">+ Novo Cliente</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!loading && clientes.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Acoes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cliente of clientes">
+        <td>{{ cliente.id }}</td>
+        <td>{{ cliente.nome }}</td>
+        <td>{{ cliente.email || '-' }}</td>
+        <td class="actions">
+          <button class="btn btn-edit" (click)="editar(cliente.id)">Editar</button>
+          <button class="btn btn-delete" (click)="excluir(cliente.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && clientes.length === 0" class="empty">
+    Nenhum cliente cadastrado.
+  </div>
+</div>

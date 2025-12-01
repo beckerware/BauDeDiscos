@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <p class="subtitle">Formulario mestre-detalhe</p>
+      <h1>Novo Pedido</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn" routerLink="/">Inicio</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Salvando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="sucesso" class="success">{{ sucesso }}</div>
+
+  <form (ngSubmit)="salvar()" #pedidoForm="ngForm" class="form">
+    <label>
+      Cliente *
+      <select name="cliente" required [(ngModel)]="pedido.clienteId">
+        <option [ngValue]="null">Selecione...</option>
+        <option *ngFor="let cliente of clientes" [ngValue]="cliente.id">{{ cliente.nome }}</option>
+      </select>
+    </label>
+
+    <label>
+      Data
+      <input type="date" name="dataPedido" [(ngModel)]="pedido.dataPedido">
+    </label>
+
+    <div class="itens-header">
+      <h3>Itens do Pedido</h3>
+      <button type="button" class="btn btn-secondary" (click)="adicionarItem()">+ Adicionar Item</button>
+    </div>
+
+    <div class="item-card" *ngFor="let item of pedido.itens; let i = index">
+      <div class="item-grid">
+        <label>
+          Disco *
+          <select name="disco-{{i}}" required [(ngModel)]="item.discoId">
+            <option [ngValue]="null">Selecione...</option>
+            <option *ngFor="let disco of discos" [ngValue]="disco.codigo">{{ disco.nome }}</option>
+          </select>
+        </label>
+
+        <label>
+          Quantidade *
+          <input type="number" name="qtd-{{i}}" min="1" required [(ngModel)]="item.quantidade">
+        </label>
+
+        <label>
+          Preco unitario *
+          <input type="number" name="preco-{{i}}" min="0" step="0.01" required [(ngModel)]="item.precoUnitario">
+        </label>
+      </div>
+      <div class="item-actions">
+        <span>Subtotal: {{ (item.quantidade || 0) * (item.precoUnitario || 0) | currency:'BRL' }}</span>
+        <button type="button" class="btn btn-delete" *ngIf="pedido.itens.length > 1" (click)="removerItem(i)">Remover</button>
+      </div>
+    </div>
+
+    <div class="total">
+      Total: <strong>{{ calcularTotal() | currency:'BRL' }}</strong>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="!pedidoForm.form.valid || loading">Salvar Pedido</button>
+    </div>
+  </form>
+</div>

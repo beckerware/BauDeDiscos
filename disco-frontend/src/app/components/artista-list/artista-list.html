@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="header">
+    <div>
+      <p class="subtitle">CRUD de Artistas (1:N com Disco)</p>
+      <h1>Artistas</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn" routerLink="/">Inicio</button>
+      <button class="btn btn-primary" (click)="novo()">+ Novo Artista</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!loading && artistas.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Pais</th>
+        <th>Estilo</th>
+        <th>Acoes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let artista of artistas">
+        <td>{{ artista.id }}</td>
+        <td>{{ artista.nome }}</td>
+        <td>{{ artista.pais || '-' }}</td>
+        <td>{{ artista.estilo || '-' }}</td>
+        <td class="actions">
+          <button class="btn btn-edit" (click)="editar(artista.id)">Editar</button>
+          <button class="btn btn-delete" (click)="excluir(artista.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && artistas.length === 0" class="empty">
+    Nenhum artista cadastrado.
+  </div>
+</div>

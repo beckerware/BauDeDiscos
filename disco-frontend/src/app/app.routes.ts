@@ -1,0 +1,29 @@
+import { Routes } from '@angular/router';
+import { DiscoList } from './components/disco-list/disco-list';
+import { DiscoForm } from './components/disco-form/disco-form';
+import { DashboardComponent } from './components/dashboard/dashboard';
+import { ArtistaList } from './components/artista-list/artista-list';
+import { ArtistaForm } from './components/artista-form/artista-form';
+import { GeneroList } from './components/genero-list/genero-list';
+import { GeneroForm } from './components/genero-form/genero-form';
+import { ClienteList } from './components/cliente-list/cliente-list';
+import { ClienteForm } from './components/cliente-form/cliente-form';
+import { PedidoForm } from './components/pedido-form/pedido-form';
+
+export const routes: Routes = [
+  { path: '', component: DashboardComponent },
+  { path: 'discos', component: DiscoList },
+  { path: 'disco/novo', component: DiscoForm },
+  { path: 'disco/editar/:id', component: DiscoForm },
+  { path: 'artistas', component: ArtistaList },
+  { path: 'artista/novo', component: ArtistaForm },
+  { path: 'artista/editar/:id', component: ArtistaForm },
+  { path: 'generos', component: GeneroList },
+  { path: 'genero/novo', component: GeneroForm },
+  { path: 'genero/editar/:id', component: GeneroForm },
+  { path: 'clientes', component: ClienteList },
+  { path: 'cliente/novo', component: ClienteForm },
+  { path: 'cliente/editar/:id', component: ClienteForm },
+  { path: 'pedidos/novo', component: PedidoForm },
+  { path: '**', redirectTo: '' }
+];

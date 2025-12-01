@@ -1,0 +1,27 @@
+nav.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar .brand {
+  font-weight: 700;
+}
+
+.topbar .links {
+  display: flex;
+  gap: 12px;
+}
+
+.topbar a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.page {
+  padding: 16px;
+}

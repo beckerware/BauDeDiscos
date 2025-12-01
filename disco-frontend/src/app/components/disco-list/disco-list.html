@@ -1,0 +1,58 @@
+<button class="theme-toggle" (click)="toggleTheme()" title="Alternar tema">
+  {{ isDarkMode ? 'Dark' : 'Light' }}
+</button>
+
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h1>Gerenciamento de Discos</h1>
+      <p>CRUD com artista, generos e detalhe tecnico</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" routerLink="/">Inicio</button>
+      <button class="btn btn-primary" (click)="novoDisco()">+ Novo Disco</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && discos.length === 0" class="empty">
+    Nenhum disco cadastrado. Clique em "Novo Disco" para adicionar.
+  </div>
+
+  <table *ngIf="!loading && discos.length > 0" class="disco-table">
+    <thead>
+      <tr>
+        <th>Codigo</th>
+        <th>Nome</th>
+        <th>Artista</th>
+        <th>Generos</th>
+        <th>Data de Lancamento</th>
+        <th>Cover</th>
+        <th># Faixas</th>
+        <th># Serie</th>
+        <th>Formato</th>
+        <th>Acoes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let disco of discos">
+        <td>{{ disco.codigo }}</td>
+        <td>{{ disco.nome }}</td>
+        <td>{{ disco.artista?.nome }}</td>
+        <td>{{ formatGeneros(disco) }}</td>
+        <td>{{ disco.dataLancamento | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ disco.cover ? 'Sim' : 'Nao' }}</td>
+        <td>{{ disco.numFaixas }}</td>
+        <td>{{ disco.numSerie }}</td>
+        <td>{{ disco.detalhe?.formato || '-' }}</td>
+        <td class="actions">
+          <button class="btn btn-edit" (click)="editarDisco(disco.codigo!)">Editar</button>
+          <button class="btn btn-delete" (click)="excluirDisco(disco.codigo!)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

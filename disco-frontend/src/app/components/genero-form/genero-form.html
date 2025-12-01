@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="form-header">
+    <h1>{{ titulo }}</h1>
+    <div class="header-actions">
+      <button class="btn" routerLink="/generos">Voltar</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form *ngIf="!loading" (ngSubmit)="salvar()" #formRef="ngForm" class="form">
+    <label>
+      Nome *
+      <input type="text" name="nome" required [(ngModel)]="genero.nome">
+    </label>
+
+    <label>
+      Descricao
+      <textarea name="descricao" rows="3" [(ngModel)]="genero.descricao"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!formRef.form.valid || loading">Salvar</button>
+    </div>
+  </form>
+</div>

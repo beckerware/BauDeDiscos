@@ -1,0 +1,99 @@
+<button class="theme-toggle" (click)="toggleTheme()" title="Alternar tema">
+  {{ isDarkMode ? '☀️' : '🌙' }}
+</button>
+
+<div class="container">
+  <div class="form-header">
+    <div class="header-content">
+      <img src="/assets/logo.webp" alt="Logo" class="app-logo">
+      <h1>{{ titulo }}</h1>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Carregando...</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form *ngIf="!loading" (ngSubmit)="salvar()" #discoForm="ngForm" class="disco-form">
+    <div class="form-group">
+      <label for="nome">Nome do Disco *</label>
+      <input 
+        type="text" 
+        id="nome" 
+        name="nome" 
+        [(ngModel)]="disco.nome" 
+        required 
+        class="form-control"
+        placeholder="Digite o nome do disco">
+    </div>
+
+    <div class="form-group">
+      <label for="artista">Artista *</label>
+      <input 
+        type="text" 
+        id="artista" 
+        name="artista" 
+        [(ngModel)]="disco.artista" 
+        required 
+        class="form-control"
+        placeholder="Digite o nome do artista">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="dataLancamento">Data de Lançamento *</label>
+        <input 
+          type="date" 
+          id="dataLancamento" 
+          name="dataLancamento" 
+          [(ngModel)]="disco.dataLancamento" 
+          required 
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="numFaixas">Número de Faixas *</label>
+        <input 
+          type="number" 
+          id="numFaixas" 
+          name="numFaixas" 
+          [(ngModel)]="disco.numFaixas" 
+          required 
+          min="1"
+          class="form-control"
+          placeholder="0">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="numSerie">Número de Série *</label>
+        <input 
+          type="number" 
+          id="numSerie" 
+          name="numSerie" 
+          [(ngModel)]="disco.numSerie" 
+          required 
+          min="1"
+          class="form-control"
+          placeholder="0">
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input 
+            type="checkbox" 
+            name="cover" 
+            [(ngModel)]="disco.cover">
+          <span>Este disco é um cover?</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!discoForm.form.valid || loading">Salvar</button>
+    </div>
+  </form>
+</div>
+
